@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="905" viewBox="0 0 1800 905" role="img" aria-label="Figure A · Setup and message review">
+<rect x="0" y="0" width="1800" height="905" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="900" y="65" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle">deText: Low-Fidelity Prototype</text>
+<text x="900" y="103" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Figure A · Setup and message review</text>
+<g transform="translate(100,145)">
+<rect x="0" y="0" width="400" height="660" rx="30" fill="#ffffff" stroke="#242424" stroke-width="3"/>
+<rect x="160" y="12" width="80" height="6" rx="3" fill="#eeeeee" stroke="#eeeeee" stroke-width="0"/>
+<text x="30" y="40" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="start">9:41</text>
+<text x="340" y="40" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">●  ▰</text>
+<path d="M0 54 L400 54" fill="none" stroke="#dddddd" stroke-width="1"/>
+<text x="30" y="102" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">deText</text>
+<text x="30" y="158" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">Set up protection</text>
+<text x="30" y="191" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Allow SMS access to check messages</text>
+<text x="30" y="215" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">and show scam warnings.</text>
+<rect x="30" y="257" width="340" height="178" rx="15" fill="#f7f7f7" stroke="#9a9a9a" stroke-width="2"/>
+<circle cx="62" cy="292" r="17" fill="#ffffff" stroke="#242424" stroke-width="2"/>
+<text x="62" y="298" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle">✓</text>
+<text x="91" y="291" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Your messages stay</text>
+<text x="91" y="313" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">in your control</text>
+<text x="49" y="350" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Local keyword checks run on this device.</text>
+<text x="49" y="376" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">AI Protection is a separate choice.</text>
+<text x="49" y="402" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">You can change access in Settings.</text>
+<rect x="30" y="508" width="340" height="48" rx="12" fill="#242424" stroke="#242424" stroke-width="2"/><text x="200.0" y="539" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Grant SMS access</text>
+<text x="200" y="584" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Continue without SMS access</text>
+</g>
+<text x="100" y="847" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">01  SMS access setup</text>
+<g transform="translate(700,145)">
+<rect x="0" y="0" width="400" height="660" rx="30" fill="#ffffff" stroke="#242424" stroke-width="3"/>
+<rect x="160" y="12" width="80" height="6" rx="3" fill="#eeeeee" stroke="#eeeeee" stroke-width="0"/>
+<text x="30" y="40" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="start">9:41</text>
+<text x="340" y="40" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">●  ▰</text>
+<path d="M0 54 L400 54" fill="none" stroke="#dddddd" stroke-width="1"/>
+<text x="30" y="103" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">Messages</text>
+<text x="350" y="103" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">☷</text>
+<rect x="30" y="127" width="340" height="46" rx="11" fill="#f7f7f7" stroke="#9a9a9a" stroke-width="2"/>
+<circle cx="54" cy="149" r="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="2"/>
+<path d="M59 155 L67 163" fill="none" stroke="#9a9a9a" stroke-width="2"/>
+<text x="80" y="157" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Search messages...</text>
+<circle cx="54" cy="217" r="22" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="90" y="209" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">+63 900 000 0001</text>
+<text x="90" y="233" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Verify your account today...</text>
+<rect x="90" y="244" width="74" height="28" rx="8" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/><text x="127.0" y="263" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SCAM</text>
+<path d="M30 279 L370 279" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<circle cx="54" cy="312" r="22" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="90" y="304" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Delivery Notice</text>
+<text x="90" y="328" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">A parcel is waiting for you...</text>
+<rect x="90" y="339" width="119" height="28" rx="8" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/><text x="149.5" y="358" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SUSPICIOUS</text>
+<path d="M30 374 L370 374" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<circle cx="54" cy="407" r="22" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="90" y="399" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">+63 900 000 0002</text>
+<text x="90" y="423" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Meeting at 3 PM tomorrow.</text>
+<rect x="90" y="434" width="119" height="28" rx="8" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/><text x="149.5" y="453" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">UNVERIFIED</text>
+<path d="M30 469 L370 469" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<circle cx="54" cy="502" r="22" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="90" y="494" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Family</text>
+<text x="90" y="518" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">See you soon!</text>
+<rect x="90" y="529" width="68" height="28" rx="8" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/><text x="124.0" y="548" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SAFE</text>
+<path d="M30 564 L370 564" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<path d="M0 598 L400 598" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>
+<circle cx="68" cy="620" r="10" fill="#242424" stroke="#242424" stroke-width="1.5"/>
+<text x="68" y="649" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Messages</text>
+<circle cx="200" cy="620" r="10" fill="#ffffff" stroke="#242424" stroke-width="1.5"/>
+<text x="200" y="649" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="middle">Reports</text>
+<circle cx="332" cy="620" r="10" fill="#ffffff" stroke="#242424" stroke-width="1.5"/>
+<text x="332" y="649" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="middle">Settings</text>
+</g>
+<text x="700" y="847" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">02  Messages inbox</text>
+<g transform="translate(1300,145)">
+<rect x="0" y="0" width="400" height="660" rx="30" fill="#ffffff" stroke="#242424" stroke-width="3"/>
+<rect x="160" y="12" width="80" height="6" rx="3" fill="#eeeeee" stroke="#eeeeee" stroke-width="0"/>
+<text x="30" y="40" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="start">9:41</text>
+<text x="340" y="40" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">●  ▰</text>
+<path d="M0 54 L400 54" fill="none" stroke="#dddddd" stroke-width="1"/>
+<text x="28" y="98" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="start">‹</text>
+<circle cx="200" cy="104" r="25" fill="#eeeeee" stroke="#9a9a9a" stroke-width="2"/>
+<text x="200" y="156" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle">+63 900 000 0001</text>
+<text x="200" y="180" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Today · 9:41 AM</text>
+<text x="30" y="228" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">Message content</text>
+<rect x="30" y="242" width="340" height="87" rx="10" fill="#f7f7f7" stroke="#9a9a9a" stroke-width="2"/>
+<text x="47" y="274" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Urgent: verify your account using</text>
+<text x="47" y="299" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">the link in this message.</text>
+<rect x="30" y="352" width="340" height="159" rx="14" fill="#ffffff" stroke="#9a9a9a" stroke-width="2"/>
+<text x="47" y="383" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Analysis result</text>
+<rect x="278" y="360" width="74" height="28" rx="8" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.5"/><text x="315.0" y="379" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SCAM</text>
+<path d="M47 400 L353 400" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<text x="47" y="431" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Why is this result?</text>
+<text x="47" y="456" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Urgency and an account verification</text>
+<text x="47" y="477" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">request are warning signs.</text>
+<rect x="30" y="530" width="340" height="48" rx="12" fill="#ffffff" stroke="#242424" stroke-width="2"/><text x="200.0" y="561" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Report Message</text>
+<path d="M0 598 L400 598" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>
+<circle cx="68" cy="620" r="10" fill="#242424" stroke="#242424" stroke-width="1.5"/>
+<text x="68" y="649" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Messages</text>
+<circle cx="200" cy="620" r="10" fill="#ffffff" stroke="#242424" stroke-width="1.5"/>
+<text x="200" y="649" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="middle">Reports</text>
+<circle cx="332" cy="620" r="10" fill="#ffffff" stroke="#242424" stroke-width="1.5"/>
+<text x="332" y="649" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="middle">Settings</text>
+</g>
+<text x="1300" y="847" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">03  Message analysis</text>
+</svg>
