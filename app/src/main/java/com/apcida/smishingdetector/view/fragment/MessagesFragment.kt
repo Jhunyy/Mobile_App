@@ -1,12 +1,14 @@
 package com.apcida.smishingdetector.view.fragment
 
 import android.Manifest
+import android.content.res.ColorStateList
 import android.database.ContentObserver
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.ContactsContract
 import android.view.LayoutInflater
+import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
@@ -35,6 +37,7 @@ import com.apcida.smishingdetector.databinding.FragmentMessagesBinding
 import com.apcida.smishingdetector.model.entity.Message
 import com.apcida.smishingdetector.util.ContactNameResolver
 import com.apcida.smishingdetector.util.Constants
+import com.apcida.smishingdetector.util.AppearanceSettings
 import com.apcida.smishingdetector.view.adapter.MessageListAdapter
 import com.apcida.smishingdetector.view.presentation.DetectionPresentation
 import com.apcida.smishingdetector.view.widget.PullToRefreshLayout
@@ -84,13 +87,17 @@ class MessagesFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentMessagesBinding.inflate(inflater, container, false)
-        pullToRefresh = PullToRefreshLayout(requireContext()).apply { setContent(binding.root) }
+        pullToRefresh = PullToRefreshLayout(requireContext()).apply {
+            setIndicatorColor(ContextCompat.getColor(requireContext(), R.color.messages_orange))
+            setContent(binding.root)
+        }
         return pullToRefresh
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        applyAppearance()
         setupRepository()
         loadReadState()
         setupRecyclerView()
@@ -104,6 +111,7 @@ class MessagesFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        if (_binding != null) applyAppearance()
         if (::adapter.isInitialized) {
             if (com.apcida.smishingdetector.util.PermissionHelper.hasReadSmsPermission(requireContext())) {
                 SmsInboxSyncWorker.enqueue(requireContext().applicationContext)
@@ -129,6 +137,36 @@ class MessagesFragment : Fragment() {
         messageRepository = MessageRepository(database.messageDao())
     }
 
+    private fun popupTheme(): Int = if (AppearanceSettings.isLight(requireContext()))
+        R.style.Theme_ApCiDa_MessagesPopup_Light else R.style.Theme_ApCiDa_MessagesPopup
+
+    private fun alertBuilder(): AlertDialog.Builder = AlertDialog.Builder(requireContext(),
+        if (AppearanceSettings.isLight(requireContext())) R.style.Theme_ApCiDa_LightAlert
+        else R.style.Theme_ApCiDa_DarkAlert)
+
+    private fun applyAppearance() {
+        val light = AppearanceSettings.isLight(requireContext())
+        fun tint(id: Int) = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), id))
+        val primary = if (light) R.color.messages_light_text else R.color.messages_text
+        val muted = if (light) R.color.messages_light_muted else R.color.messages_text_muted
+        binding.root.setBackgroundColor(ContextCompat.getColor(requireContext(),
+            if (light) R.color.messages_light_bg else R.color.messages_bg))
+        binding.textMessagesTitle.setTextColor(ContextCompat.getColor(requireContext(), primary))
+        binding.btnFilter.setBackgroundResource(if (light) R.drawable.bg_messages_light_search
+            else R.drawable.bg_messages_control)
+        binding.btnFilter.imageTintList = tint(primary)
+        binding.btnMore.imageTintList = tint(muted)
+        binding.searchContainer.setBackgroundResource(if (light)
+            R.drawable.bg_messages_light_search else R.drawable.bg_messages_search)
+        binding.iconSearch.imageTintList = tint(muted)
+        binding.inputSearch.setTextColor(ContextCompat.getColor(requireContext(), primary))
+        binding.inputSearch.setHintTextColor(ContextCompat.getColor(requireContext(), muted))
+        binding.textHistoricalBatchStatus.setTextColor(ContextCompat.getColor(requireContext(), muted))
+        binding.textEmptyTitle.setTextColor(ContextCompat.getColor(requireContext(), primary))
+        binding.textEmptyDescription.setTextColor(ContextCompat.getColor(requireContext(), muted))
+        if (::adapter.isInitialized) adapter.setLightMode(light)
+    }
+
     private fun setupRecyclerView() {
         adapter = MessageListAdapter(
             onMessageClick = { message ->
@@ -138,7 +176,8 @@ class MessagesFragment : Fragment() {
                     bundleOf("messageId" to message.messageId)
                 )
             },
-            isUnread = { message -> message.messageId.toString() !in readMessageIds }
+            isUnread = { message -> message.messageId.toString() !in readMessageIds },
+            light = AppearanceSettings.isLight(requireContext())
         )
 
         binding.recyclerMessages.apply {
@@ -170,47 +209,11 @@ class MessagesFragment : Fragment() {
 
     private fun setupInboxControls() {
         binding.inputSearch.doAfterTextChanged { renderMessages() }
-
-        val chips = mapOf(
-            InboxFilter.ALL to binding.chipAll,
-            InboxFilter.SCAM to binding.chipScam,
-            InboxFilter.SAFE to binding.chipSafe,
-            InboxFilter.UNREAD to binding.chipUnread
-        )
-        chips.forEach { (filter, chip) ->
-            chip.setOnClickListener {
-                selectedFilter = filter
-                chips.forEach { (option, view) ->
-                    val selected = option == selectedFilter
-                    view.setBackgroundResource(
-                        if (selected) R.drawable.bg_inbox_chip_selected else R.drawable.bg_inbox_chip
-                    )
-                    view.setTextColor(ContextCompat.getColor(
-                        requireContext(), if (selected) R.color.inbox_green else R.color.inbox_muted
-                    ))
-                }
-                renderMessages()
-            }
-        }
-
-        binding.btnSort.setOnClickListener { anchor ->
-            PopupMenu(requireContext(), anchor).apply {
-                menu.add("Newest first").setOnMenuItemClickListener {
-                    newestFirst = true
-                    renderMessages()
-                    true
-                }
-                menu.add("Oldest first").setOnMenuItemClickListener {
-                    newestFirst = false
-                    renderMessages()
-                    true
-                }
-                show()
-            }
-        }
+        binding.btnFilter.setOnClickListener { anchor -> showFilterMenu(anchor) }
 
         binding.btnMore.setOnClickListener { anchor ->
-            PopupMenu(requireContext(), anchor).apply {
+            PopupMenu(ContextThemeWrapper(requireContext(), popupTheme()),
+                anchor).apply {
                 menu.add(if (ContactNameResolver.isEnabled(requireContext()))
                     getString(R.string.hide_contact_names)
                 else getString(R.string.show_contact_names)).setOnMenuItemClickListener {
@@ -242,6 +245,59 @@ class MessagesFragment : Fragment() {
                 show()
             }
         }
+        updateFilterDescription()
+    }
+
+    private fun showFilterMenu(anchor: View) {
+        PopupMenu(ContextThemeWrapper(requireContext(), popupTheme()),
+            anchor).apply {
+            val filters = listOf(
+                InboxFilter.ALL to "All",
+                InboxFilter.SCAM to "Scam",
+                InboxFilter.SAFE to "Safe",
+                InboxFilter.UNREAD to "Unread"
+            )
+            filters.forEachIndexed { index, (filter, label) ->
+                menu.add(1, index + 1, index, label).apply {
+                    isCheckable = true
+                    isChecked = selectedFilter == filter
+                    setOnMenuItemClickListener {
+                        selectedFilter = filter
+                        updateFilterDescription()
+                        renderMessages()
+                        true
+                    }
+                }
+            }
+            menu.setGroupCheckable(1, true, true)
+            listOf(true to "Latest", false to "Oldest").forEachIndexed { index, (latest, label) ->
+                menu.add(2, index + 5, index + 4, label).apply {
+                    isCheckable = true
+                    isChecked = newestFirst == latest
+                    setOnMenuItemClickListener {
+                        newestFirst = latest
+                        updateFilterDescription()
+                        renderMessages()
+                        true
+                    }
+                }
+            }
+            menu.setGroupCheckable(2, true, true)
+            menu.setGroupDividerEnabled(true)
+            show()
+        }
+    }
+
+    private fun updateFilterDescription() {
+        if (_binding == null) return
+        val name = when (selectedFilter) {
+            InboxFilter.ALL -> "All messages"
+            InboxFilter.SCAM -> "Scam"
+            InboxFilter.SAFE -> "Verified safe"
+            InboxFilter.UNREAD -> "Unread"
+        }
+        binding.btnFilter.contentDescription = "$name, " +
+            if (newestFirst) "latest first. Filter messages" else "oldest first. Filter messages"
     }
 
     private fun prepareHistoricalBatch() {
@@ -277,7 +333,7 @@ class MessagesFragment : Fragment() {
                     "${dateFormat.format(Date(message.receivedAt))}\n$preview" +
                     if (message.content.length > 120) "…" else ""
             }.joinToString("\n\n")
-            AlertDialog.Builder(requireContext())
+            alertBuilder()
                 .setTitle("Analyze these ${messages.size} older messages?")
                 .setMessage("deText will send the full SMS text, sender and date of each message " +
                     "shown below to your private AI server. Only this batch is authorized. " +
@@ -438,7 +494,7 @@ class MessagesFragment : Fragment() {
             updateContactsObserver()
             refreshContactNames()
         } else {
-            AlertDialog.Builder(requireContext())
+            alertBuilder()
                 .setTitle(R.string.contacts_permission_title)
                 .setMessage(R.string.contacts_permission_explanation)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -455,7 +511,7 @@ class MessagesFragment : Fragment() {
             ContactNameResolver.isEnabled(requireContext())) return
 
         preferences.edit().putBoolean(Constants.PREF_CONTACT_PROMPT_SHOWN, true).apply()
-        AlertDialog.Builder(requireContext())
+        alertBuilder()
             .setTitle(R.string.contacts_permission_title)
             .setMessage(R.string.contacts_permission_explanation)
             .setNegativeButton(android.R.string.cancel, null)

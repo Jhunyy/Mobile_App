@@ -1,6 +1,5 @@
 package com.apcida.smishingdetector.view.dialog
 
-import android.app.AlertDialog
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -45,7 +44,7 @@ class ScamAlertDialog(
             binding.cardAlertGemma.visibility = View.GONE
         }
 
-        val dialog = AlertDialog.Builder(context)
+        val dialog = DarkAlertDialog.builder(context)
             .setView(binding.root)
             .setCancelable(false)
             .create()

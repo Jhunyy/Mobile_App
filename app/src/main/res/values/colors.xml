@@ -58,4 +58,34 @@
     <color name="inbox_pending">#346783</color>
     <color name="inbox_pending_soft">#E8F0F6</color>
 
+    <!-- Messages flow: semantic dark tokens. A future light palette can replace these values. -->
+    <color name="messages_bg">#1C1C1C</color>
+    <color name="messages_surface">#242424</color>
+    <color name="messages_surface_raised">#303030</color>
+    <color name="messages_border">#3B3B3B</color>
+    <color name="messages_text">#FFFFFF</color>
+    <color name="messages_row_divider">#303030</color>
+    <color name="messages_status_outline">#595959</color>
+    <color name="messages_text_secondary">#B5B5B5</color>
+    <color name="messages_text_muted">#929292</color>
+    <color name="messages_orange">#FF7649</color>
+    <color name="reports_nav_orange">#FF6A39</color>
+    <color name="reports_nav_inactive">#80FFFFFF</color>
+    <color name="messages_scam">#F13A59</color>
+    <color name="messages_suspicious">#F3B544</color>
+    <color name="messages_safe">#46B37A</color>
+    <color name="messages_unverified">#7DAFD1</color>
+    <color name="messages_scam_soft">#4D2430</color>
+    <color name="messages_suspicious_soft">#483922</color>
+    <color name="messages_safe_soft">#254239</color>
+    <color name="messages_unverified_soft">#293D4B</color>
+
+    <!-- Messages light appearance -->
+    <color name="messages_light_bg">#FEF9F9</color>
+    <color name="messages_light_text">#2B2B2B</color>
+    <color name="messages_light_surface">#EFEAE8</color>
+    <color name="messages_light_muted">#8C8A89</color>
+    <color name="messages_light_avatar">#FFECE3</color>
+    <color name="messages_light_divider">#F1EDEA</color>
+
 </resources>

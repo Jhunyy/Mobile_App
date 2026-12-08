@@ -2,7 +2,9 @@ package com.apcida.smishingdetector.view.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.apcida.smishingdetector.R
 import com.apcida.smishingdetector.databinding.ItemSafetyCategoryBinding
 
 data class SafetyCategory(
@@ -11,6 +13,7 @@ data class SafetyCategory(
 )
 
 class SafetyCategoryAdapter(
+    private val light: Boolean,
     private var categories: List<SafetyCategory> = emptyList(),
     private val onCategoryClick: (SafetyCategory) -> Unit
 ) : RecyclerView.Adapter<SafetyCategoryAdapter.CategoryViewHolder>() {
@@ -18,6 +21,19 @@ class SafetyCategoryAdapter(
     inner class CategoryViewHolder(
         private val binding: ItemSafetyCategoryBinding
     ) : RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            val context = binding.root.context
+            fun color(id: Int) = ContextCompat.getColor(context, id)
+            binding.root.setCardBackgroundColor(color(if (light) R.color.white
+                else R.color.messages_surface))
+            binding.root.strokeColor = color(if (light) R.color.messages_light_divider
+                else R.color.messages_border)
+            binding.textCategory.setTextColor(color(if (light) R.color.messages_light_text
+                else R.color.messages_text))
+            binding.textCount.setTextColor(color(if (light) R.color.messages_light_muted
+                else R.color.messages_text_secondary))
+        }
 
         fun bind(category: SafetyCategory) {
 

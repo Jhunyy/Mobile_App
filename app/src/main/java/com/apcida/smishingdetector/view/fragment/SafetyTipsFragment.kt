@@ -1,19 +1,22 @@
 package com.apcida.smishingdetector.view.fragment
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.apcida.smishingdetector.R
 import com.apcida.smishingdetector.backend.database.AppDatabase
 import com.apcida.smishingdetector.backend.repository.SafetyTipRepository
 import com.apcida.smishingdetector.databinding.FragmentSafetyTipsBinding
 import com.apcida.smishingdetector.model.entity.SafetyTip
+import com.apcida.smishingdetector.util.AppearanceSettings
 import com.apcida.smishingdetector.view.adapter.SafetyCategory
 import com.apcida.smishingdetector.view.adapter.SafetyCategoryAdapter
 import com.apcida.smishingdetector.view.adapter.SafetyTipAdapter
@@ -21,6 +24,10 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class SafetyTipsFragment : Fragment() {
+
+    companion object {
+        private const val STATE_CATEGORY = "selected_safety_category"
+    }
 
     private var _binding: FragmentSafetyTipsBinding? = null
     private val binding get() = _binding!!
@@ -58,11 +65,28 @@ class SafetyTipsFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
+        selectedCategory = savedInstanceState?.getString(STATE_CATEGORY)
+        applyAppearance()
         setupRepository()
         setupAdapters()
         setupBackButton()
         setupSystemBackButton()
         observeTips()
+    }
+
+    private fun applyAppearance() {
+        val light = AppearanceSettings.isLight(requireContext())
+        fun color(id: Int) = ContextCompat.getColor(requireContext(), id)
+        binding.root.setBackgroundColor(color(if (light) R.color.messages_light_bg
+            else R.color.messages_bg))
+        binding.btnBack.imageTintList = ColorStateList.valueOf(color(if (light)
+            R.color.messages_light_text else R.color.messages_text))
+        binding.textSafetyTitle.setTextColor(color(if (light) R.color.messages_light_text
+            else R.color.messages_text))
+        val secondary = color(if (light) R.color.messages_light_muted
+            else R.color.messages_text_secondary)
+        binding.textSafetySubtitle.setTextColor(secondary)
+        binding.textEmpty.setTextColor(secondary)
     }
 
     private fun setupRepository() {
@@ -77,15 +101,15 @@ class SafetyTipsFragment : Fragment() {
 
     private fun setupAdapters() {
 
-        safetyTipAdapter = SafetyTipAdapter()
+        val light = AppearanceSettings.isLight(requireContext())
+        safetyTipAdapter = SafetyTipAdapter(light)
 
         categoryAdapter =
-            SafetyCategoryAdapter { category ->
+            SafetyCategoryAdapter(light) { category ->
                 showCategory(category.name)
             }
 
-        // Start on category screen.
-        showCategories()
+        selectedCategory?.let(::showCategory) ?: showCategories()
     }
 
     private fun observeTips() {
@@ -117,9 +141,7 @@ class SafetyTipsFragment : Fragment() {
         selectedCategory = null
 
         binding.textSafetyTitle.text = "Safety Tips"
-
-        binding.imgSafety.visibility = View.GONE
-        binding.btnBack.visibility = View.VISIBLE
+        binding.textSafetySubtitle.text = "Practical ways to recognize suspicious messages."
         binding.btnBack.contentDescription = "Back to Settings"
 
         val categories = allTips
@@ -137,14 +159,12 @@ class SafetyTipsFragment : Fragment() {
             }
 
         categoryAdapter.submitList(categories)
+        binding.textEmpty.text = "Safety tips are being prepared."
+        binding.textEmpty.visibility = if (categories.isEmpty()) View.VISIBLE else View.GONE
 
         binding.recyclerTips.apply {
 
-            layoutManager =
-                GridLayoutManager(
-                    requireContext(),
-                    2
-                )
+            layoutManager = LinearLayoutManager(requireContext())
 
             adapter = categoryAdapter
         }
@@ -165,9 +185,6 @@ class SafetyTipsFragment : Fragment() {
 
         binding.textSafetyTitle.text =
             formatCategoryName(normalizedCategory)
-
-        binding.imgSafety.visibility = View.GONE
-        binding.btnBack.visibility = View.VISIBLE
         binding.btnBack.contentDescription = "Back to Safety Tips"
 
         val filteredTips = allTips.filter { tip ->
@@ -179,6 +196,10 @@ class SafetyTipsFragment : Fragment() {
         }
 
         safetyTipAdapter.submitList(filteredTips)
+        binding.textSafetySubtitle.text = if (filteredTips.size == 1) "1 safety tip"
+            else "${filteredTips.size} safety tips"
+        binding.textEmpty.text = "No tips in this category yet."
+        binding.textEmpty.visibility = if (filteredTips.isEmpty()) View.VISIBLE else View.GONE
 
         binding.recyclerTips.apply {
 
@@ -277,6 +298,11 @@ class SafetyTipsFragment : Fragment() {
                     }
                 }
             }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_CATEGORY, selectedCategory)
     }
 
     override fun onDestroyView() {

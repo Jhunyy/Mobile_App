@@ -1,141 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
-
-    <!-- ======================================= -->
-    <!-- DEFAULT ONBOARDING SCREEN -->
-    <!-- ======================================= -->
+    android:background="@color/messages_bg">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layout_onboarding"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:paddingStart="28dp"
-        android:paddingEnd="28dp"
-        android:paddingBottom="24dp">
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Position content around middle of screen -->
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/content_guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintGuide_begin="100dp" />
-
-        <!-- Kept for compatibility with existing Kotlin -->
-        <ImageView
-            android:id="@+id/img_shield"
-            android:layout_width="1dp"
-            android:layout_height="1dp"
-            android:visibility="gone"
-            android:src="@drawable/ic_safety"
-            android:tint="@color/primary" />
-
-        <!-- Title -->
-        <TextView
-            android:id="@+id/text_title"
+        <androidx.core.widget.NestedScrollView
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/dm_sans_bold"
-            android:text="Verify your device"
-            android:textColor="@color/text_primary"
-            android:textSize="27sp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            app:layout_constraintBottom_toTopOf="@id/onboarding_actions"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/content_guideline" />
-
-        <!-- Description -->
-        <TextView
-            android:id="@+id/text_description"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/dm_sans_regular"
-            android:lineSpacingExtra="4dp"
-            android:text="deText uses local keyword checks immediately. Remote AI is not available in this build, so no new SMS is sent to the server automatically. A future version will ask for separate consent before sending SMS text, sender, receipt time, and request ID. Research contribution is a separate choice."
-            android:textColor="@color/text_secondary"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/text_title" />
-
-        <!--
-            Retained so existing code that references card_privacy
-            will not break. Hidden for the new design.
-        -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card_privacy"
-            android:layout_width="1dp"
-            android:layout_height="1dp"
-            android:visibility="gone"
-            app:cardElevation="0dp">
+            app:layout_constraintTop_toTopOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="38dp"
+                android:paddingBottom="24dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_shield"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    app:cardBackgroundColor="@color/messages_surface_raised"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/messages_border"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:id="@+id/img_shield"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_safety"
+                        app:tint="@color/messages_orange" />
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/text_title"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Privacy Guarantee" />
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/sora_semibold"
+                    android:text="Set up protection"
+                    android:textColor="@color/messages_text"
+                    android:textSize="28sp" />
 
+                <TextView
+                    android:id="@+id/text_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/sora_regular"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Allow SMS access to check messages with local keyword rules and show scam warnings."
+                    android:textColor="@color/messages_text_secondary"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_privacy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    app:cardBackgroundColor="@color/messages_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/messages_border"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:id="@+id/text_privacy_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/sora_semibold"
+                            android:text="Your messages stay in your control"
+                            android:textColor="@color/messages_text"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/text_privacy_body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/sora_regular"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Local keyword checks run on this device. Remote AI is not available in this build, so no new SMS is sent to a server automatically. A future version will ask for separate consent before sending SMS text, sender, receipt time, and request ID. Research contribution is a separate choice."
+                            android:textColor="@color/messages_text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/text_optional"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:fontFamily="@font/sora_regular"
+                    android:text="You can continue without SMS access and enable it later in Settings."
+                    android:textColor="@color/messages_text_muted"
+                    android:textSize="12sp" />
             </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
 
-        </androidx.cardview.widget.CardView>
-
-        <!-- I'll do this later -->
-        <!-- SAME ID retained so existing click function still works -->
-        <TextView
-            android:id="@+id/text_skip"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/onboarding_actions"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="@font/dm_sans_medium"
-            android:gravity="center"
-            android:padding="10dp"
-            android:text="I'll do this later"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp"
+            android:background="@color/messages_bg"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="16dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Grant SMS Permission -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_grant_permission"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="@font/dm_sans_semibold"
-            android:text="Grant SMS Permission"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            app:backgroundTint="@color/primary"
-            app:cornerRadius="28dp"
-            app:layout_constraintBottom_toTopOf="@id/text_skip"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_grant_permission"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:fontFamily="@font/sora_semibold"
+                android:text="Grant SMS access"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:backgroundTint="@color/messages_orange"
+                app:cornerRadius="27dp" />
 
+            <TextView
+                android:id="@+id/text_skip"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/sora_semibold"
+                android:gravity="center"
+                android:text="Continue without SMS access"
+                android:textColor="@color/messages_text_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <!-- ======================================= -->
-    <!-- VERIFICATION COMPLETE OVERLAY -->
-    <!-- Hidden until permission is successful -->
-    <!-- ======================================= -->
 
     <FrameLayout
         android:id="@+id/layout_verified"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#52000000"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#99000000"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
@@ -144,103 +177,101 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Verification bottom sheet -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_verified"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            app:cardBackgroundColor="@color/surface"
+            app:cardBackgroundColor="@color/messages_surface"
             app:cardCornerRadius="28dp"
-            app:cardElevation="8dp">
+            app:cardElevation="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:paddingStart="28dp"
-                android:paddingTop="44dp"
-                android:paddingEnd="28dp"
+                android:paddingStart="24dp"
+                android:paddingTop="32dp"
+                android:paddingEnd="24dp"
                 android:paddingBottom="28dp">
 
-                <!-- Green check circle -->
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="74dp"
-                    android:layout_height="74dp"
-                    app:cardBackgroundColor="@color/primary"
-                    app:cardCornerRadius="37dp"
+                    android:id="@+id/card_verified_icon"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    app:cardBackgroundColor="@color/messages_orange"
+                    app:cardCornerRadius="32dp"
                     app:cardElevation="0dp">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/dm_sans_bold"
+                        android:fontFamily="@font/sora_semibold"
                         android:gravity="center"
                         android:text="✓"
                         android:textColor="@color/white"
-                        android:textSize="40sp" />
-
+                        android:textSize="34sp" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Verification title -->
                 <TextView
                     android:id="@+id/text_verified_title"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
-                    android:fontFamily="@font/dm_sans_bold"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/sora_semibold"
+                    android:gravity="center"
                     android:text="Choose AI Protection"
-                    android:textColor="@color/text_primary"
-                    android:textSize="26sp" />
+                    android:textColor="@color/messages_text"
+                    android:textSize="22sp" />
 
-                <!-- Verification description -->
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/text_verified_description"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="@font/dm_sans_regular"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/sora_regular"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
                     android:text="Local keyword warnings are available now. Remote AI is not available in this build, so no new SMS is sent to the server automatically. A future version will ask for separate consent before remote analysis. Android may also ask permission to show warning notifications."
-                    android:textColor="@color/text_secondary"
-                    android:textSize="16sp" />
+                    android:textColor="@color/messages_text_secondary"
+                    android:textSize="13sp" />
 
                 <CheckBox
                     android:id="@+id/check_ai_consent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:checked="false"
+                    android:fontFamily="@font/sora_regular"
                     android:text="I agree to ongoing remote analysis of new SMS messages"
-                    android:textColor="@color/text_primary" />
+                    android:textColor="@color/messages_text"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/text_limited_protection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:fontFamily="@font/sora_semibold"
                     android:gravity="center"
                     android:padding="8dp"
                     android:text="Continue with keyword-only protection"
-                    android:textColor="@color/text_secondary" />
+                    android:textColor="@color/messages_text_muted"
+                    android:textSize="12sp" />
 
-                <!-- Done button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_done"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="32dp"
-                    android:fontFamily="@font/dm_sans_semibold"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/sora_semibold"
                     android:text="Enable AI Protection"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
-                    app:backgroundTint="@color/primary"
-                    app:cornerRadius="28dp" />
-
+                    android:textSize="15sp"
+                    app:backgroundTint="@color/messages_orange"
+                    app:cornerRadius="27dp" />
             </LinearLayout>
-
         </com.google.android.material.card.MaterialCardView>
-
     </FrameLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,27 +1,34 @@
 package com.apcida.smishingdetector.view.fragment
 
 import android.Manifest
-import android.graphics.Color
-import android.graphics.Typeface
+import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
+import android.widget.Space
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.apcida.smishingdetector.R
+import com.apcida.smishingdetector.util.AppearanceSettings
 import com.apcida.smishingdetector.backend.community.CommunityPolicy
 import com.apcida.smishingdetector.backend.community.CommunityRepository
 import com.apcida.smishingdetector.backend.community.CommunityScanner
@@ -42,6 +49,7 @@ class CommunityFragment : Fragment() {
     private lateinit var repository: CommunityRepository
     private lateinit var body: LinearLayout
     private lateinit var progressText: TextView
+    private lateinit var percentText: TextView
     private lateinit var totalBar: ProgressBar
     private lateinit var status: TextView
     private lateinit var candidateContainer: LinearLayout
@@ -55,46 +63,120 @@ class CommunityFragment : Fragment() {
     private var scanning = false
     private var lastScanExamined = 0
     private var lastScanOffered = 0
+    private var lightAppearance = false
 
     private val smsPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startScan() else status.text = "SMS access was denied. You can return to Settings at any time."
     }
 
     override fun onCreateView(inflater: android.view.LayoutInflater, container: ViewGroup?, state: Bundle?): View {
-        repository = CommunityRepository(requireContext().applicationContext)
+        val context = requireContext()
+        lightAppearance = AppearanceSettings.isLight(context)
+        repository = CommunityRepository(context.applicationContext)
         progress = repository.cachedProgress()
-        val scroll = ScrollView(requireContext()).apply { setBackgroundColor(Color.WHITE) }
-        body = LinearLayout(requireContext()).apply {
+        val scroll = ScrollView(context).apply {
+            setBackgroundColor(color(R.color.messages_bg))
+            isFillViewport = true
+        }
+        body = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(22), dp(20), dp(32))
+            setPadding(dp(22), dp(26), dp(22), dp(10))
         }
         scroll.addView(body)
 
-        val back = label("‹   Help the Community", 25f, true, R.color.inbox_text)
-        back.setOnClickListener { findNavController().navigateUp() }
-        body.addView(back)
-        body.addView(label("Help improve and evaluate SMS scam detection research.", 15f, false, R.color.inbox_muted), margin(0, 8))
-        val intro = panel()
-        intro.addView(label("Your choice", 18f, true, R.color.inbox_text))
-        intro.addView(label(
-            "You may contribute up to 40 SMS messages over several sessions. deText will examine accessible SMS received in the last 30 days, including messages received before installation. Local keyword rules are recorded for research; they do not decide which eligible messages are offered or verify a label. Nothing is shared during the scan. Review, edit, and select each message before upload. Participation is optional.",
-            14f, false, R.color.inbox_muted), margin(0, 8))
-        intro.addView(label("A contribution shares your edited SMS text, a local rule suggestion, a pseudonymous participant ID, and review/submission times. Sender numbers and contact names are not sent. A network expert will independently label the messages; research analysis happens later.",
-            13f, false, R.color.inbox_muted), margin(0, 10))
-        intro.addView(label("Study records are kept in the active research database for up to 365 days after your latest upload. You can withdraw your contributions in this screen.",
-            13f, false, R.color.inbox_muted), margin(0, 10))
+        val header = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setOnClickListener { findNavController().navigateUp() }
+        }
+        header.addView(ImageView(context).apply {
+            setImageResource(R.drawable.community_ic_back)
+            if (lightAppearance) imageTintList = ColorStateList.valueOf(color(R.color.messages_text))
+            contentDescription = "Back to Settings"
+        }, LinearLayout.LayoutParams(dp(26), dp(26)))
+        header.addView(label("Help the community", if (lightAppearance) 24f else 27f,
+            true, R.color.messages_text),
+            LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(10) })
+        body.addView(header)
 
-        body.addView(label("Your Contribution", 18f, true, R.color.inbox_text), margin(0, 22))
-        progressText = label("", 15f, false, R.color.inbox_text)
-        val progressPanel = panel()
+        val intro = panel(body, 28)
+        val introHeading = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        introHeading.addView(ImageView(context).apply {
+            setImageResource(R.drawable.settings_ic_community)
+            if (lightAppearance) imageTintList = ColorStateList.valueOf(color(R.color.messages_orange))
+            contentDescription = null
+        }, LinearLayout.LayoutParams(dp(30), dp(30)))
+        val introWords = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        introWords.addView(label("Your participation, your choice", 15f, true, R.color.messages_text))
+        introWords.addView(label("Contributions help improve and evaluate scam detection research.",
+            11f, false, R.color.messages_text), margin(2))
+        introHeading.addView(introWords, LinearLayout.LayoutParams(0, -2, 1f).apply {
+            leftMargin = dp(12)
+        })
+        intro.addView(introHeading)
+        listOf(
+            "Up to 40 messages" to "Review balance\nupload",
+            "Withdraw anytime" to "No contact names\nshared"
+        ).forEachIndexed { index, pair ->
+            val row = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                isBaselineAligned = false
+            }
+            row.addView(infoTile(pair.first), LinearLayout.LayoutParams(0, dp(36), 1f))
+            row.addView(infoTile(pair.second), LinearLayout.LayoutParams(0, dp(36), 1f).apply {
+                leftMargin = dp(12)
+            })
+            intro.addView(row, margin(if (index == 0) 12 else 8))
+        }
+
+        val shared = panel(body, 28)
+        shared.addView(label("What is shared?", 16f, true, R.color.messages_text))
+        listOf("Edited SMS text", "Local rule suggestion", "Pseudonymous participant ID",
+            "Review and submission times").forEachIndexed { index, bullet ->
+            val line = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            line.addView(View(context).apply {
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(color(R.color.messages_orange))
+                }
+            }, LinearLayout.LayoutParams(dp(4), dp(4)))
+            line.addView(label(bullet, 11f, false, R.color.messages_text),
+                LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(4) })
+            shared.addView(line, margin(if (index == 0) 8 else 3))
+        }
+        shared.addView(View(context).apply { setBackgroundColor(color(R.color.messages_status_outline)) },
+            LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(14) })
+        shared.addView(label("Full consent details are shown before your first upload.",
+            11f, false, R.color.messages_text_secondary), margin(8))
+
+        body.addView(label("Contribution", 21f, true, R.color.messages_text), margin(22))
+        val progressPanel = panel(body, 10)
+        progressText = label("", 16f, true, R.color.messages_text)
         progressPanel.addView(progressText)
-        totalBar = progressBar(progressPanel, 40)
+        progressPanel.addView(label("Messages contributed", 11f, false,
+            R.color.messages_text_secondary), margin(2))
+        val progressLine = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        totalBar = progressBar(progressLine, 40)
+        percentText = label("", 12f, false, R.color.messages_text_secondary)
+        progressLine.addView(percentText, LinearLayout.LayoutParams(-2, -2).apply {
+            leftMargin = dp(8)
+        })
+        progressPanel.addView(progressLine, margin(5))
 
-        startButton = button("Start Contributing") { askScanConsent() }
-        retryButton = button("Retry Approved Submission") { submitPending() }
+        startButton = button("Start contributing", 20) { askScanConsent() }
+        retryButton = button("Retry approved submission", 16) { submitPending() }
         retryButton.visibility = if (repository.hasPending()) View.VISIBLE else View.GONE
-        discardButton = button("Discard Pending Submission") {
-            AlertDialog.Builder(requireContext())
+        discardButton = button("Discard pending submission", 4, false) {
+            alertBuilder()
                 .setTitle("Discard approved messages?")
                 .setMessage("This removes messages waiting on this device. It cannot undo messages already accepted by the server.")
                 .setNegativeButton("Cancel", null)
@@ -106,8 +188,8 @@ class CommunityFragment : Fragment() {
                 }.show()
         }
         discardButton.visibility = retryButton.visibility
-        button("Withdraw Study Contributions") {
-            AlertDialog.Builder(requireContext())
+        button("Withdraw contributions", 8, false) {
+            alertBuilder()
                 .setTitle("Withdraw contributed messages?")
                 .setMessage("This requests deletion of your study contributions from the research server and clears pending messages on this phone. It does not revoke AI Protection enrollment.")
                 .setNegativeButton("Cancel", null)
@@ -126,17 +208,29 @@ class CommunityFragment : Fragment() {
                     }
                 }.show()
         }
-        status = label("", 14f, false, R.color.inbox_muted)
-        body.addView(status, margin(0, 10))
-        busy = ProgressBar(requireContext()).apply { visibility = View.GONE }
-        body.addView(busy, margin(0, 10))
-        candidateContainer = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL }
+        status = label("", 12f, false, R.color.messages_text_secondary).apply {
+            visibility = View.GONE
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = rounded(R.color.messages_surface_raised, 12)
+            doAfterTextChanged { visibility = if (it.isNullOrBlank()) View.GONE else View.VISIBLE }
+        }
+        body.addView(status, margin(12))
+        busy = ProgressBar(context).apply {
+            visibility = View.GONE
+            indeterminateTintList = ColorStateList.valueOf(color(R.color.messages_orange))
+        }
+        body.addView(busy, margin(10))
+        candidateContainer = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         body.addView(candidateContainer)
-        submitButton = button("Review and Confirm Sharing") { confirmSubmission() }
+        submitButton = button("Review and confirm sharing", 12) { confirmSubmission() }
         submitButton.visibility = View.GONE
-        shareStatus = label("", 14f, false, R.color.inbox_muted).apply { visibility = View.GONE }
+        shareStatus = label("", 12f, false, R.color.messages_text_secondary).apply {
+            visibility = View.GONE
+        }
         body.addView(shareStatus, margin(8, 0))
-        button("Cancel") { findNavController().navigateUp() }
+        body.addView(Space(context), LinearLayout.LayoutParams(1, 0, 1f))
+        body.addView(label("Participation is optional.", 12f, false,
+            R.color.messages_text_secondary).apply { gravity = Gravity.CENTER }, margin(32, 0))
         showProgress()
         return scroll
     }
@@ -163,7 +257,7 @@ class CommunityFragment : Fragment() {
             status.text = "Retry or resolve your previous approved submission before scanning again."
             return
         }
-        AlertDialog.Builder(requireContext())
+        alertBuilder()
             .setTitle("Start local SMS scan?")
             .setMessage("deText will examine accessible SMS received in the last 30 days on this device to find possible research contributions. This scan sends no SMS to the server. You will separately review and confirm any upload.")
             .setNegativeButton("Cancel", null)
@@ -246,13 +340,16 @@ class CommunityFragment : Fragment() {
     }
 
     private fun renderCandidates(candidates: List<ContributionCandidate>) {
-        candidateContainer.addView(label("Review proposed messages", 18f, true, R.color.inbox_text), margin(0, 20))
+        candidateContainer.addView(label("Review proposed messages", 19f, true,
+            R.color.messages_text), margin(20))
         candidates.forEach { candidate ->
             val panel = panel(candidateContainer)
             val include = CheckBox(requireContext()).apply {
                 text = "Include this message"
                 isChecked = false
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.inbox_text))
+                setTextColor(color(R.color.messages_text))
+                buttonTintList = ColorStateList.valueOf(color(R.color.messages_orange))
+                typeface = ResourcesCompat.getFont(requireContext(), R.font.sora_regular)
             }
             panel.addView(include)
             val text = EditText(requireContext()).apply {
@@ -261,10 +358,13 @@ class CommunityFragment : Fragment() {
                 maxLines = 8
                 textSize = 14f
                 hint = "Edit or redact this SMS before sharing"
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.inbox_text))
-                setHintTextColor(ContextCompat.getColor(requireContext(), R.color.inbox_muted))
+                setTextColor(color(R.color.messages_text))
+                setHintTextColor(color(R.color.messages_text_muted))
+                typeface = ResourcesCompat.getFont(requireContext(), R.font.sora_regular)
+                background = rounded(R.color.messages_surface_raised, 10)
+                setPadding(dp(12), dp(10), dp(12), dp(10))
             }
-            panel.addView(text)
+            panel.addView(text, margin(8))
             rows += ReviewRow(candidate, include, text)
         }
         submitButton.visibility = View.VISIBLE
@@ -278,7 +378,7 @@ class CommunityFragment : Fragment() {
         if (!repository.configured()) {
             val message = "Sharing is unavailable until this phone is enrolled and the research server is enabled. No message has been shared."
             showShareFeedback(message)
-            AlertDialog.Builder(requireContext())
+            alertBuilder()
                 .setTitle("Sharing unavailable")
                 .setMessage(message)
                 .setPositiveButton("OK", null)
@@ -309,9 +409,9 @@ class CommunityFragment : Fragment() {
             return
         }
         shareStatus.visibility = View.GONE
-        AlertDialog.Builder(requireContext())
+        alertBuilder()
             .setTitle("Share reviewed messages?")
-            .setMessage("Send ${selected.size} edited SMS messages to the research server for thesis evaluation only? It will also receive local suggestions, a pseudonymous ID, and timestamps. A network expert will label them independently. Active study records are kept for up to 365 days after your latest upload; you can withdraw them. This is a separate upload confirmation.")
+            .setMessage("Send ${selected.size} edited SMS messages to the research server for thesis evaluation only? Each upload includes the edited SMS text, local rule suggestion, a pseudonymous participant ID, review and submission times, a batch ID, per-message IDs, counts of messages examined and offered, and the selection method and consent scope. Sender numbers and contact names are not sent. A network expert will label the messages independently. Research analysis happens later. Active study records are kept for up to 365 days after your latest upload; you can withdraw them here. This upload requires your separate confirmation.")
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Confirm and Share") { _, _ ->
                 lifecycleScope.launch {
@@ -364,56 +464,105 @@ class CommunityFragment : Fragment() {
     }
 
     private fun showProgress() {
-        progressText.text = "Total Contributed: ${progress.totalAccepted}/40"
-        totalBar.progress = progress.totalAccepted
-        if (progress.totalAccepted >= 40) {
-            startButton.visibility = View.GONE
-            status.text = "Contribution Complete. Thank you for helping improve deText's scam detection."
+        val count = progress.totalAccepted
+        val complete = count >= 40
+        val amount = SpannableString("$count / 40")
+        amount.setSpan(ForegroundColorSpan(color(R.color.messages_orange)),
+            if (complete) 0 else count.toString().length, amount.length,
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        progressText.text = amount
+        totalBar.progress = count.coerceIn(0, 40)
+        percentText.text = "${(count.coerceIn(0, 40) * 100) / 40}%"
+        startButton.visibility = if (complete) View.GONE else View.VISIBLE
+        if (complete) {
+            status.text = "Contribution complete. Thank you for helping improve deText's scam detection."
         }
     }
 
     private fun progressBar(parent: LinearLayout, maximum: Int): ProgressBar =
         ProgressBar(requireContext(), null, android.R.attr.progressBarStyleHorizontal).apply {
             max = maximum
-            progressTintList = android.content.res.ColorStateList.valueOf(0xFF00A86B.toInt())
-            progressBackgroundTintList = android.content.res.ColorStateList.valueOf(0xFFE3F1EA.toInt())
-            parent.addView(this, margin(8, 0))
+            progressTintList = ColorStateList.valueOf(color(R.color.messages_orange))
+            progressBackgroundTintList = ColorStateList.valueOf(
+                color(R.color.messages_surface_raised))
+            parent.addView(this, LinearLayout.LayoutParams(0, dp(8), 1f))
         }
 
-    private fun panel(parent: LinearLayout = body): LinearLayout {
+    private fun panel(parent: LinearLayout = body, top: Int = 10): LinearLayout {
         val panel = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(15), dp(15), dp(15), dp(15))
-            background = GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = dp(14).toFloat()
-                setStroke(dp(1), 0xFFE2E6EA.toInt())
+            setPadding(dp(13), dp(13), dp(13), dp(13))
+            background = rounded(R.color.messages_surface, 16).apply {
+                if (lightAppearance) setStroke(dp(1), color(R.color.messages_border))
             }
         }
-        parent.addView(panel, margin(12, 12))
+        parent.addView(panel, margin(top))
         return panel
     }
 
-    private fun button(text: String, action: () -> Unit): Button {
+    private fun infoTile(value: String): TextView =
+        label(value, 11f, false, R.color.messages_text).apply {
+            gravity = Gravity.CENTER
+            setPadding(dp(5), 0, dp(5), 0)
+            background = rounded(R.color.messages_surface_raised, 8)
+        }
+
+    private fun button(text: String, top: Int, primary: Boolean = true,
+                       action: () -> Unit): Button {
         val button = Button(requireContext()).apply {
             this.text = text
             isAllCaps = false
-            setTextColor(if (text == "Cancel") 0xFF626B79.toInt() else Color.WHITE)
-            backgroundTintList = android.content.res.ColorStateList.valueOf(
-                if (text == "Cancel") 0xFFF1F3F5.toInt() else 0xFF00A86B.toInt())
+            textSize = if (primary) 16f else 14f
+            typeface = ResourcesCompat.getFont(requireContext(), R.font.sora_semibold)
+            setTextColor(if (primary) ContextCompat.getColor(requireContext(), R.color.white)
+                else color(R.color.messages_text_muted))
+            backgroundTintList = null
+            background = if (primary) rounded(R.color.messages_orange, 24)
+                else null
+            stateListAnimator = null
+            elevation = 0f
+            translationZ = 0f
+            gravity = Gravity.CENTER
             setOnClickListener { action() }
         }
-        body.addView(button, margin(14, 0))
+        body.addView(button, LinearLayout.LayoutParams(-1, dp(if (primary) 44 else 40)).apply {
+            topMargin = dp(top)
+            leftMargin = dp(if (primary) 10 else 0)
+            rightMargin = dp(if (primary) 10 else 0)
+        })
         return button
     }
 
-    private fun label(value: String, size: Float, bold: Boolean, color: Int) = TextView(requireContext()).apply {
+    private fun label(value: String, size: Float, bold: Boolean, colorId: Int) = TextView(requireContext()).apply {
         text = value
         textSize = size
-        setTextColor(ContextCompat.getColor(requireContext(), color))
-        typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
+        includeFontPadding = false
+        setTextColor(color(colorId))
+        typeface = ResourcesCompat.getFont(requireContext(),
+            if (bold) R.font.sora_semibold else R.font.sora_regular)
     }
 
+    private fun rounded(fill: Int, radius: Int): GradientDrawable = GradientDrawable().apply {
+        setColor(color(fill))
+        cornerRadius = dp(radius).toFloat()
+    }
+
+    private fun alertBuilder(): AlertDialog.Builder = AlertDialog.Builder(requireContext(),
+        if (lightAppearance) R.style.Theme_ApCiDa_LightAlert else R.style.Theme_ApCiDa_DarkAlert)
+
+    private fun color(id: Int): Int {
+        val resolved = if (lightAppearance) when (id) {
+            R.color.messages_bg -> R.color.messages_light_bg
+            R.color.messages_surface -> R.color.white
+            R.color.messages_surface_raised -> R.color.messages_light_bg
+            R.color.messages_border, R.color.messages_status_outline -> R.color.messages_light_divider
+            R.color.messages_text -> R.color.messages_light_text
+            R.color.messages_text_secondary -> R.color.messages_light_muted
+            R.color.messages_text_muted -> R.color.messages_light_muted
+            else -> id
+        } else id
+        return ContextCompat.getColor(requireContext(), resolved)
+    }
     private fun margin(top: Int, bottom: Int = 0) = LinearLayout.LayoutParams(-1, -2).apply {
         setMargins(0, dp(top), 0, dp(bottom))
     }

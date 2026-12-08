@@ -1,146 +1,259 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:fillViewport="true">
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_report_sheet"
+    android:clipToOutline="true"
+    android:orientation="vertical">
 
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingTop="20dp"
-    android:paddingEnd="24dp"
-    android:paddingBottom="20dp">
-
-    <TextView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/dm_sans_regular"
-        android:text="Report a problem with this SMS or its analysis. Review the SMS text below. Submitting requires your consent to send the text to deText for private admin review and possible use as an approved RAG example after personal details are removed. The server keeps the report for up to 30 days; an approved RAG example may remain longer. No report is added to RAG automatically. The local report stays on this phone until you remove it."
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false"
+        android:overScrollMode="ifContentScrolls">
 
-    <!-- Reason label -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/dm_sans_bold"
-        android:text="What went wrong?"
-        android:textColor="@color/text_primary"
-        android:textSize="15sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="32dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="32dp"
+            android:paddingBottom="0dp">
 
-    <!-- Reason dropdown -->
-    <Spinner
-        android:id="@+id/spinner_report_type"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_report_input"
-        android:fontFamily="@font/dm_sans_regular"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:popupBackground="@color/surface" />
+            <View
+                android:id="@+id/report_drag_handle"
+                android:layout_width="48dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_messages_control" />
 
-    <!-- Additional remarks -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="26dp"
-        android:fontFamily="@font/dm_sans_bold"
-        android:text="Additional remarks"
-        android:textColor="@color/text_primary"
-        android:textSize="15sp" />
+            <TextView
+                android:id="@+id/text_report_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/sora_semibold"
+                android:letterSpacing="-0.02"
+                android:text="Report an issue"
+                android:textColor="@color/messages_text"
+                android:textSize="18sp" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:fontFamily="@font/dm_sans_regular"
-        android:text="Optional"
-        android:textColor="@color/text_secondary"
-        android:textSize="13sp" />
+            <TextView
+                android:id="@+id/text_report_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/sora_regular"
+                android:letterSpacing="-0.01"
+                android:lineSpacingExtra="2dp"
+                android:text="Help us improve message analysis by reporting a problem."
+                android:textColor="@color/messages_text"
+                android:textSize="12sp" />
 
-    <!-- Remarks -->
-    <EditText
-        android:id="@+id/input_remarks"
-        android:layout_width="match_parent"
-        android:layout_height="130dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_report_input"
-        android:fontFamily="@font/dm_sans_regular"
-        android:gravity="top|start"
-        android:hint="What result did you expect?"
-        android:inputType="textCapSentences|textMultiLine"
-        android:maxLines="5"
-        android:maxLength="500"
-        android:padding="16dp"
-        android:textColor="@color/text_primary"
-        android:textColorHint="@color/text_secondary"
-        android:textSize="14sp" />
+            <View
+                android:id="@+id/report_header_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/messages_text_muted" />
 
-    <CheckBox
-        android:id="@+id/checkbox_share_sms"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:buttonTint="@color/primary"
-        android:checked="false"
-        android:text="I agree to send this SMS text for admin review and allow a version with personal details removed to be considered for deText's RAG examples if an admin approves it."
-        android:textColor="@color/text_primary" />
+            <TextView
+                android:id="@+id/text_report_question"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/sora_semibold"
+                android:letterSpacing="-0.02"
+                android:text="What went wrong?"
+                android:textColor="@color/messages_text"
+                android:textSize="12sp" />
 
-    <TextView
-        android:id="@+id/text_sms_preview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_report_input"
-        android:padding="12dp"
-        android:textColor="@color/text_primary"
-        android:textIsSelectable="true"
-        android:textSize="13sp"
-        android:visibility="visible" />
+            <FrameLayout
+                android:id="@+id/report_reason_container"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_report_reason">
 
-    <!-- Buttons -->
+                <Spinner
+                    android:id="@+id/spinner_report_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="38dp"
+                    android:popupBackground="@drawable/bg_report_dropdown"
+                    android:spinnerMode="dropdown" />
+
+                <ImageView
+                    android:id="@+id/icon_report_reason_chevron"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_expand_more"
+                    app:tint="@color/messages_text" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/text_report_details_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/sora_regular"
+                android:letterSpacing="-0.02"
+                android:text="Additional details (optional)"
+                android:textColor="@color/messages_text"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/input_remarks"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_report_details"
+                android:fontFamily="@font/sora_regular"
+                android:gravity="top|start"
+                android:hint="Tell us what happened..."
+                android:inputType="textCapSentences|textMultiLine"
+                android:letterSpacing="-0.01"
+                android:maxLength="500"
+                android:maxLines="5"
+                android:padding="12dp"
+                android:textColor="@color/messages_text"
+                android:textColorHint="@color/messages_text_muted"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/checkbox_share_sms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:button="@drawable/bg_report_consent_checkbox"
+                android:checked="false"
+                android:fontFamily="@font/sora_semibold"
+                android:letterSpacing="-0.02"
+                android:minHeight="28dp"
+                android:text="Include message content"
+                android:textColor="@color/messages_text"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/text_report_consent_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="26dp"
+                android:layout_marginTop="0dp"
+                android:fontFamily="@font/sora_regular"
+                android:letterSpacing="-0.01"
+                android:lineSpacingExtra="2dp"
+                android:text="Send the SMS text with your report to help us investigate. It may contain personal information and can be retained separately from the message on your device."
+                android:textColor="@color/messages_text_muted"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/layout_report_privacy_toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="26dp"
+                android:layout_marginTop="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_report_privacy_toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/sora_semibold"
+                    android:letterSpacing="-0.02"
+                    android:text="Report privacy details"
+                    android:textColor="@color/messages_orange"
+                    android:textSize="11sp" />
+
+                <ImageView
+                    android:id="@+id/icon_report_privacy_chevron"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_expand_more"
+                    app:tint="@color/messages_orange" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/text_report_privacy_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="26dp"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/sora_regular"
+                android:letterSpacing="-0.01"
+                android:lineSpacingExtra="2dp"
+                android:text="deText reviews submitted SMS text privately. An approved, redacted version may be used as a RAG example; no report is added automatically. The server keeps reports for up to 30 days, while approved examples may remain longer. The local report stays on this phone until you remove it."
+                android:textColor="@color/messages_text_muted"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/text_sms_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_messages_input"
+                android:fontFamily="@font/sora_regular"
+                android:letterSpacing="-0.01"
+                android:padding="12dp"
+                android:textColor="@color/messages_text_secondary"
+                android:textIsSelectable="true"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
     <LinearLayout
+        android:id="@+id/report_actions_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:orientation="vertical">
+        android:background="@color/messages_surface"
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="8dp">
 
-        <!-- Submit -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_submit_report"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:fontFamily="@font/dm_sans_bold"
-            android:singleLine="true"
+            android:layout_height="48dp"
+            android:fontFamily="@font/sora_semibold"
+            android:letterSpacing="-0.02"
             android:text="Submit Report"
             android:textAllCaps="false"
-            android:textColor="@color/white"
+            android:textColor="@color/messages_text"
             android:textSize="15sp"
-            app:backgroundTint="@color/primary"
-            app:cornerRadius="27dp" />
+            app:backgroundTint="@color/messages_orange"
+            app:cornerRadius="24dp" />
 
-        <!-- Cancel -->
-        <com.google.android.material.button.MaterialButton
+        <TextView
             android:id="@+id/btn_cancel_report"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/dm_sans_bold"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/sora_semibold"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:letterSpacing="-0.02"
             android:text="Cancel"
-            android:textAllCaps="false"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp"
-            app:backgroundTint="#E8E8E8"
-            app:cornerRadius="27dp" />
-
-
+            android:textColor="@color/messages_text_muted"
+            android:textSize="14sp" />
     </LinearLayout>
-
 </LinearLayout>
-</ScrollView>

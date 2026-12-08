@@ -22,6 +22,10 @@ class PullToRefreshLayout(context: Context) : FrameLayout(context) {
         visibility = View.GONE
         elevation = dp(4).toFloat()
     }
+
+    fun setIndicatorColor(color: Int) {
+        indicator.indeterminateTintList = ColorStateList.valueOf(color)
+    }
     private var startX = 0f
     private var startY = 0f
     private var dragging = false

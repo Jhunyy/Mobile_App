@@ -28,4 +28,123 @@
         <item name="android:textColor">@color/inbox_muted</item>
         <item name="android:textSize">14sp</item>
     </style>
+
+    <style name="ThemeOverlay.ApCiDa.MessagesBottomSheet"
+        parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="colorSurface">@color/messages_surface</item>
+        <item name="colorOnSurface">@color/messages_text</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="paddingBottomSystemWindowInsets">true</item>
+    </style>
+
+    <style name="ThemeOverlay.ApCiDa.MessagesBottomSheet.Light"
+        parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorSurface">@color/messages_light_bg</item>
+        <item name="colorOnSurface">@color/messages_light_text</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="paddingBottomSystemWindowInsets">true</item>
+    </style>
+
+    <style name="Theme.ApCiDa.MessagesPopup" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="android:colorBackground">@color/messages_surface</item>
+        <item name="android:textColorPrimary">@color/messages_text</item>
+        <item name="android:textColorSecondary">@color/messages_text_secondary</item>
+        <item name="colorAccent">@color/messages_orange</item>
+        <item name="android:colorAccent">@color/messages_orange</item>
+        <item name="android:popupMenuStyle">@style/MessagesPopupMenu</item>
+        <item name="popupMenuStyle">@style/MessagesPopupMenu</item>
+    </style>
+
+    <style name="MessagesPopupMenu" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_messages_popup</item>
+    </style>
+
+    <style name="Theme.ApCiDa.MessagesPopup.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="android:colorBackground">@color/messages_light_bg</item>
+        <item name="android:textColorPrimary">@color/messages_light_text</item>
+        <item name="android:textColorSecondary">@color/messages_light_muted</item>
+        <item name="colorAccent">@color/messages_orange</item>
+        <item name="android:colorAccent">@color/messages_orange</item>
+        <item name="android:popupMenuStyle">@style/MessagesPopupMenu.Light</item>
+        <item name="popupMenuStyle">@style/MessagesPopupMenu.Light</item>
+    </style>
+
+    <style name="MessagesPopupMenu.Light" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_messages_light_popup</item>
+    </style>
+
+    <style name="Theme.ApCiDa.DarkAlert" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dark_alert_dialog</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+        <item name="android:windowMinWidthMajor">87%</item>
+        <item name="android:windowMinWidthMinor">87%</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="android:textColorPrimary">@color/messages_text</item>
+        <item name="android:textColorSecondary">@color/messages_text_secondary</item>
+        <item name="android:colorBackground">@color/messages_surface</item>
+        <item name="colorSurface">@color/messages_surface</item>
+        <item name="colorOnSurface">@color/messages_text</item>
+        <item name="colorAccent">@color/messages_orange</item>
+        <item name="android:colorAccent">@color/messages_orange</item>
+        <item name="buttonBarPositiveButtonStyle">@style/ApCiDa.DarkAlertButton.Positive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/ApCiDa.DarkAlertButton.Negative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/ApCiDa.DarkAlertButton.Negative</item>
+    </style>
+
+    <style name="ApCiDa.DarkAlertButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="ApCiDa.DarkAlertButton.Positive" parent="ApCiDa.DarkAlertButton">
+        <item name="android:textColor">@color/messages_orange</item>
+    </style>
+
+    <style name="ApCiDa.DarkAlertButton.Negative" parent="ApCiDa.DarkAlertButton">
+        <item name="android:textColor">@color/messages_text_muted</item>
+    </style>
+
+    <style name="Theme.ApCiDa.LightAlert" parent="Theme.MaterialComponents.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_light_alert_dialog</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+        <item name="android:windowMinWidthMajor">87%</item>
+        <item name="android:windowMinWidthMinor">87%</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="android:textColorPrimary">@color/messages_light_text</item>
+        <item name="android:textColorSecondary">@color/messages_light_muted</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/messages_light_text</item>
+        <item name="colorAccent">@color/messages_orange</item>
+        <item name="android:colorAccent">@color/messages_orange</item>
+        <item name="buttonBarPositiveButtonStyle">@style/ApCiDa.LightAlertButton.Positive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/ApCiDa.LightAlertButton.Negative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/ApCiDa.LightAlertButton.Negative</item>
+    </style>
+
+    <style name="ApCiDa.LightAlertButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="ApCiDa.LightAlertButton.Positive" parent="ApCiDa.LightAlertButton">
+        <item name="android:textColor">@color/messages_orange</item>
+    </style>
+
+    <style name="ApCiDa.LightAlertButton.Negative" parent="ApCiDa.LightAlertButton">
+        <item name="android:textColor">@color/messages_light_muted</item>
+    </style>
+
 </resources>

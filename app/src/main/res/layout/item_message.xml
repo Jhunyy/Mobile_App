@@ -5,128 +5,161 @@
     android:id="@+id/card_message"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="2dp"
-    android:layout_marginTop="2dp"
-    android:layout_marginEnd="2dp"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="1dp"
-    app:strokeColor="@color/inbox_card_border"
-    app:strokeWidth="1dp">
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/messages_bg"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:layout_height="wrap_content"
+        android:minHeight="88dp"
+        android:paddingTop="11dp">
 
         <FrameLayout
             android:id="@+id/avatar_frame"
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="12dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/avatar_circle"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_gravity="bottom|start"
-                app:cardBackgroundColor="@color/inbox_scam"
-                app:cardCornerRadius="24dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_gravity="center"
+                app:cardBackgroundColor="@color/messages_surface_raised"
+                app:cardCornerRadius="21dp"
                 app:cardElevation="0dp">
 
                 <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
+                    android:id="@+id/avatar_icon"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
                     android:layout_gravity="center"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_person"
-                    app:tint="@color/white" />
+                    app:tint="@color/messages_text" />
             </com.google.android.material.card.MaterialCardView>
 
-            <View
-                android:id="@+id/unread_dot"
-                android:layout_width="10dp"
-                android:layout_height="10dp"
-                android:layout_gravity="top|end"
-                android:background="@drawable/bg_inbox_unread_dot"
-                android:visibility="gone" />
         </FrameLayout>
+
+        <View
+            android:id="@+id/unread_dot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/bg_inbox_unread_dot"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/avatar_frame"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/avatar_frame" />
 
         <TextView
             android:id="@+id/text_sender"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:fontFamily="@font/dm_sans_bold"
+            android:layout_marginStart="12dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/sora_semibold"
+            android:letterSpacing="0.025"
             android:maxLines="1"
             android:text="Unknown Sender"
-            android:textColor="@color/inbox_text"
+            android:textColor="@color/messages_text"
             android:textSize="15sp"
             app:layout_constraintEnd_toStartOf="@id/text_time"
             app:layout_constraintStart_toEndOf="@id/avatar_frame"
-            app:layout_constraintTop_toTopOf="@id/avatar_frame" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/text_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
-            android:fontFamily="@font/dm_sans_regular"
-            android:text="10/04 00:17"
-            android:textColor="@color/inbox_muted"
-            android:textSize="10sp"
+            android:fontFamily="@font/sora_regular"
+            android:letterSpacing="0.01"
+            android:text="10:42 PM"
+            android:textColor="@color/messages_text_muted"
+            android:textSize="12sp"
             app:layout_constraintBaseline_toBaselineOf="@id/text_sender"
-            app:layout_constraintEnd_toStartOf="@id/icon_chevron" />
+            app:layout_constraintEnd_toEndOf="parent" />
 
         <ImageView
             android:id="@+id/icon_chevron"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
             android:contentDescription="@null"
-            android:src="@drawable/ic_chevron_right"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/inbox_muted" />
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/text_preview"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
-            android:fontFamily="@font/dm_sans_regular"
+            android:fontFamily="@font/sora_regular"
+            android:letterSpacing="0.01"
             android:maxLines="1"
             android:text="Message preview..."
-            android:textColor="@color/inbox_muted"
+            android:textColor="@color/messages_text_secondary"
             android:textSize="13sp"
-            app:layout_constraintEnd_toStartOf="@id/icon_chevron"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/text_sender"
             app:layout_constraintTop_toBottomOf="@id/text_sender" />
 
         <TextView
-            android:id="@+id/text_risk_badge"
-            android:layout_width="0dp"
+            android:id="@+id/text_analysis_source"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="8dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_messages_ai_status"
             android:ellipsize="end"
-            android:maxLines="2"
-            android:background="@drawable/bg_inbox_badge_scam"
-            android:fontFamily="@font/dm_sans_bold"
+            android:fontFamily="@font/sora_regular"
+            android:letterSpacing="0.06"
+            android:maxLines="1"
             android:paddingStart="8dp"
-            android:paddingTop="2dp"
+            android:paddingTop="3dp"
             android:paddingEnd="8dp"
-            android:paddingBottom="2dp"
-            android:text="SCAM"
-            android:textColor="@color/inbox_scam"
+            android:paddingBottom="3dp"
+            android:text="REMOTE AI"
+            android:textColor="@color/messages_orange"
             android:textSize="10sp"
+            app:layout_constraintEnd_toStartOf="@id/text_risk_badge"
+            app:layout_constraintHorizontal_bias="0"
             app:layout_constraintStart_toStartOf="@id/text_sender"
-            app:layout_constraintEnd_toStartOf="@id/icon_chevron"
             app:layout_constraintTop_toBottomOf="@id/text_preview" />
+
+        <TextView
+            android:id="@+id/text_risk_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_messages_badge_scam"
+            android:fontFamily="@font/sora_semibold"
+            android:letterSpacing="0.04"
+            android:paddingStart="9dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="3dp"
+            android:text="SCAM"
+            android:textColor="@color/messages_scam"
+            android:textSize="11sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/text_analysis_source"
+            app:layout_constraintTop_toTopOf="@id/text_analysis_source" />
+
+        <View
+            android:id="@+id/row_divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="11dp"
+            android:background="@color/messages_row_divider"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/text_sender"
+            app:layout_constraintTop_toBottomOf="@id/text_analysis_source" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

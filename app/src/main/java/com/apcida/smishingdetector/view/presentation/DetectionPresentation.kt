@@ -17,6 +17,19 @@ object DetectionPresentation {
         val rationale: String? = null,
     ) {
         val isSafeVerified: Boolean get() = aiVerified && verdict == "SAFE"
+        val sourceLabel: String get() = when {
+            aiVerified -> "REMOTE AI"
+            badge.endsWith("OLDER RESULT") -> "OLDER RESULT"
+            else -> "LOCAL RULES · ${badge.substringAfter(" · ", "RULES ONLY")}"
+        }
+        val aiStatusLabel: String get() = when {
+            aiVerified -> "REMOTE AI"
+            aiPending -> "AI PENDING"
+            badge.endsWith("AI UNAVAILABLE") -> "AI UNAVAILABLE"
+            badge.endsWith("AI OFF") -> "AI OFF"
+            badge.endsWith("OLDER RESULT") -> "AI UNVERIFIED"
+            else -> "AI NOT RUN"
+        }
     }
 
     fun forMessage(message: Message): State {
